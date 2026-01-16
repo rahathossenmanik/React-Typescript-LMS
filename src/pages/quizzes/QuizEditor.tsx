@@ -67,7 +67,7 @@ const QuizEditor = () => {
                 numQuestions: questions?.length,
                 instructor: quiz?.instructor || user?._id,
                 date: quiz?.date || new Date(),
-                thumbnail: quiz?.thumbnail || 'https://via.placeholder.com/150x100'
+                thumbnail: quiz?.thumbnail || 'https://placehold.co/150x100'
             };
 
             const _id = quiz?._id;

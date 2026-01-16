@@ -22,7 +22,7 @@ const ArticleGrid = (props: ArticleGridProps) => {
             {articles?.map(article => (
                 <Col key={article?.articleId} xl='3' lg='4' md='6' sm='12' className='mt-3 d-flex'>
                     <Card className='flex-fill border-0 shadow'>
-                        <Card.Img variant='top' src={article?.thumbnail || 'https://via.placeholder.com/150x100'} />
+                        <Card.Img variant='top' src={article?.thumbnail || 'https://placehold.co/150x100'} />
                         <Card.Body className='d-flex flex-column justify-content-between'>
                             <div>
                                 <Card.Title>{article?.title}</Card.Title>

@@ -79,7 +79,7 @@ const CourseEditor = () => {
                 numVideos: counts?.Video,
                 instructor: course?.instructor || user?._id,
                 date: course?.date || new Date(),
-                thumbnail: course?.thumbnail || 'https://via.placeholder.com/150x100'
+                thumbnail: course?.thumbnail || 'https://placehold.co/150x100'
             };
 
             const _id = course?._id;

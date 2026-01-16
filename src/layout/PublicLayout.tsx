@@ -10,11 +10,13 @@ const PublicLayout = () => {
     return (
         <>
             <ErrorBoundary fallback={<ErrorFallback />}>
-                <Routes>
-                    {routes.map(route => (
-                        <Route key={route.path} path={route.path} element={<TitledElement route={route} />} />
-                    ))}
-                </Routes>
+                <div className='public-layout-with-header-footer'>
+                    <Routes>
+                        {routes.map(route => (
+                            <Route key={route.path} path={route.path} element={<TitledElement route={route} />} />
+                        ))}
+                    </Routes>
+                </div>
             </ErrorBoundary>
             <Footer />
         </>

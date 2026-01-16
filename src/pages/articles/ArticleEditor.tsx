@@ -39,7 +39,7 @@ const ArticleEditor = () => {
                 articleId: article?.articleId || undefined,
                 author: article?.author || user?._id,
                 date: article?.date || new Date(),
-                thumbnail: article?.thumbnail || 'https://via.placeholder.com/150x100'
+                thumbnail: article?.thumbnail || 'https://placehold.co/150x100'
             };
             const _id = article?._id;
 

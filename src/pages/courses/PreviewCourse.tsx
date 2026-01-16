@@ -131,7 +131,7 @@ const PreviewCourse = () => {
                                     <Card.Img
                                         className='rounded'
                                         variant='top'
-                                        src={course?.thumbnail || 'https://via.placeholder.com/150x100'}
+                                        src={course?.thumbnail || 'https://placehold.co/150x100'}
                                     />
                                     <ListGroup className='mt-3'>
                                         <ListGroup.Item

@@ -1,4 +1,4 @@
-.cursor-pointer{
+.cursor-pointer {
     cursor: pointer;
 }
 
@@ -18,43 +18,54 @@
     height: calc(100vh - 184px);
 }
 
+.public-layout-with-header-footer {
+    min-height: calc(100vh - 208px);
+}
+
+.registration-page-header-footer {
+    min-height: calc(100vh - 80px);
+}
+
+.login-page-header-footer {
+    min-height: calc(100vh - 170px);
+}
+
 .hero-section {
     /* background-color: rgba(0, 0, 0, 0.03); */
-	background: linear-gradient(-45deg, #23a6d5, #23d5ab);
-	background-size: 400% 400%;
-	animation: gradient 15s ease infinite;
+    background: linear-gradient(-45deg, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
 }
 
 @keyframes gradient {
-	0% {
-		background-position: 0% 50%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-	100% {
-		background-position: 0% 50%;
-	}
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
-.pagination-size-dropdown{
-	width: 100px !important;
+.pagination-size-dropdown {
+    width: 100px !important;
 }
-
 
 /* Mobile or smaller screen CSS */
 @media (max-width: 576px) {
-  .hidden-on-small-screen {
-    display: none !important;
-  }
+    .hidden-on-small-screen {
+        display: none !important;
+    }
 }
 
 /* Image width set globally */
-img{
-	max-width: 100% !important;
+img {
+    max-width: 100% !important;
 }
 
- .quiz-questions .option p,
- .quiz-questions .option pre{
-	margin: auto !important;
- }
+.quiz-questions .option p,
+.quiz-questions .option pre {
+    margin: auto !important;
+}

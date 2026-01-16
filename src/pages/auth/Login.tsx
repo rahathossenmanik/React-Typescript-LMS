@@ -57,7 +57,7 @@ const Login = () => {
     const {isValid, isValidated, handleSubmit, form} = useForm(initialValues, onSubmit);
 
     return (
-        <Row className='content-with-header-footer justify-content-center align-items-center w-100'>
+        <Row className='login-page-header-footer justify-content-center align-items-center w-100'>
             <Col xl='4' lg='5' md='6' sm='8' xs='11' className='my-auto'>
                 <Card className='p-4 border-0 shadow-lg'>
                     <Card.Img variant='top' src={horizontalLogo} />

@@ -21,7 +21,7 @@ const CourseGrid = (props: CourseGridProps) => {
             {courses?.map(course => (
                 <Col key={course?.courseId} xl='3' lg='4' md='6' sm='12' className='mt-3 d-flex'>
                     <Card className='flex-fill border-0 shadow'>
-                        <Card.Img variant='top' src={course?.thumbnail || 'https://via.placeholder.com/150x100'} />
+                        <Card.Img variant='top' src={course?.thumbnail || 'https://placehold.co/150x100'} />
                         <Card.Body className='d-flex flex-column justify-content-between'>
                             <Row className='justify-content-between mb-3'>
                                 <Col xs='6'>
