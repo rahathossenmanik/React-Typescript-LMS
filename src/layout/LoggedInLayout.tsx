@@ -59,48 +59,46 @@ const LoggedInLayout = () => {
     }, [isQuizRunning, path]);
 
     return (
-        <>
-            <div className='landing-container-with-menu w-100 m-0 p-0'>
-                <Row className='h-100 m-0 p-0'>
-                    {!isCourseLayout && hasMainSidebar && (
-                        <Col lg='2' md='3' sm='4' className='hidden-on-small-screen shadow shadow-right h-100 px-0'>
-                            <SideBar />
-                        </Col>
-                    )}
-                    <Col
-                        className='logged-in-content-body d-flex flex-column flex-auto h-100 px-0'
-                        style={{overflowY: 'auto'}}
-                    >
-                        <ErrorBoundary fallback={<ErrorFallback />}>
-                            <Routes>
-                                {routes?.map(route => (
-                                    <Route
-                                        key={route?.path}
-                                        path={route?.path}
-                                        element={route?.element && <TitledElement route={route} />}
-                                    >
-                                        {route?.children?.map(child =>
-                                            child?.roles?.includes(role as Role) ? (
-                                                <Route
-                                                    key={child?.path}
-                                                    path={child?.path}
-                                                    element={<TitledElement route={child} />}
-                                                />
-                                            ) : null
-                                        )}
-                                    </Route>
-                                ))}
-                                <Route path={courseLayoutPath} element={<CourseLayout />}>
-                                    <Route path=':courseId/:weekNo/:moduleNo' element={<CourseLesson />} />
-                                </Route>
-                            </Routes>
-                        </ErrorBoundary>
-                        <Col className='d-flex flex-auto'></Col>
-                        {hasFooter && <Footer />}
+        <div className='landing-container-with-menu w-100 m-0 p-0'>
+            <Row className='h-100 m-0 p-0'>
+                {!isCourseLayout && hasMainSidebar && (
+                    <Col lg='2' md='3' sm='4' className='hidden-on-small-screen shadow shadow-right h-100 px-0'>
+                        <SideBar />
                     </Col>
-                </Row>
-            </div>
-        </>
+                )}
+                <Col
+                    className='logged-in-content-body d-flex flex-column flex-auto h-100 px-0'
+                    style={{overflowY: 'auto'}}
+                >
+                    <ErrorBoundary fallback={<ErrorFallback />}>
+                        <Routes>
+                            {routes?.map(route => (
+                                <Route
+                                    key={route?.path}
+                                    path={route?.path}
+                                    element={route?.element && <TitledElement route={route} />}
+                                >
+                                    {route?.children?.map(child =>
+                                        child?.roles?.includes(role as Role) ? (
+                                            <Route
+                                                key={child?.path}
+                                                path={child?.path}
+                                                element={<TitledElement route={child} />}
+                                            />
+                                        ) : null
+                                    )}
+                                </Route>
+                            ))}
+                            <Route path={courseLayoutPath} element={<CourseLayout />}>
+                                <Route path=':courseId/:weekNo/:moduleNo' element={<CourseLesson />} />
+                            </Route>
+                        </Routes>
+                    </ErrorBoundary>
+                    <Col className='d-flex flex-auto'></Col>
+                    {hasFooter && <Footer />}
+                </Col>
+            </Row>
+        </div>
     );
 };
 
