@@ -20,7 +20,7 @@ const Input = (props: InputProps) => {
     const inputRef = useRef<HTMLInputElement | null>(null);
     const isDirty = dirtyFields?.[name] || false;
     const isTouched = touchedFields?.[name] || false;
-    const isInvalid = (isDirty || isTouched || isValidated) && errors?.[name] ? true : false;
+    const isInvalid = !!((isDirty || isTouched || isValidated) && errors?.[name]);
 
     // If default required error occurs set custom message
     useEffect(() => {
@@ -51,35 +51,33 @@ const Input = (props: InputProps) => {
     };
 
     return (
-        <>
-            <Form.Group className='mb-3'>
-                <Form.Label>
-                    {label}
-                    {isRequired && <span className='text-danger ms-1'>*</span>}
-                </Form.Label>
-                <InputGroup hasValidation>
-                    {start && start}
-                    <Form.Control
-                        className={classNames(
-                            (start || end) && 'rounded-0',
-                            start && !end && 'rounded-end',
-                            !start && end && 'rounded-start'
-                        )}
-                        ref={inputRef}
-                        type={type}
-                        size={size || undefined}
-                        value={values?.[name]}
-                        onChange={onInputChange}
-                        onBlur={onBlur}
-                        isInvalid={isDirty && isInvalid}
-                        required={isRequired}
-                        {...rest}
-                    />
-                    {end && end}
-                    {isInvalid && <Form.Control.Feedback type='invalid'>{errors?.[name]}</Form.Control.Feedback>}
-                </InputGroup>
-            </Form.Group>
-        </>
+        <Form.Group className='mb-3'>
+            <Form.Label>
+                {label}
+                {isRequired && <span className='text-danger ms-1'>*</span>}
+            </Form.Label>
+            <InputGroup hasValidation>
+                {start ?? null}
+                <Form.Control
+                    className={classNames(
+                        (start || end) && 'rounded-0',
+                        start && !end && 'rounded-end',
+                        !start && end && 'rounded-start'
+                    )}
+                    ref={inputRef}
+                    type={type}
+                    size={size || undefined}
+                    value={values?.[name]}
+                    onChange={onInputChange}
+                    onBlur={onBlur}
+                    isInvalid={isDirty && isInvalid}
+                    required={isRequired}
+                    {...rest}
+                />
+                {end ?? null}
+                {isInvalid && <Form.Control.Feedback type='invalid'>{errors?.[name]}</Form.Control.Feedback>}
+            </InputGroup>
+        </Form.Group>
     );
 };
 
@@ -96,7 +94,7 @@ export interface InputProps {
     };
     isRequired?: boolean;
     placeholder?: string;
-    size?: 'sm' | 'lg' | undefined;
+    size?: 'sm' | 'lg';
     start?: React.ReactNode;
     end?: React.ReactNode;
 }

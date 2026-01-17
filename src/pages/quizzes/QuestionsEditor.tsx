@@ -76,7 +76,7 @@ const QuestionsEditor = (props: QuestionsEditorProps) => {
     };
 
     const handleRichOptChange = (name: string, field: Field) => {
-        const [qIndexS, oIndexS] = name?.split('-');
+        const [qIndexS, oIndexS] = name.split('-');
         const qIndex = Number(qIndexS);
         const oIndex = Number(oIndexS);
         const {value} = field;
@@ -117,7 +117,7 @@ const QuestionsEditor = (props: QuestionsEditorProps) => {
                 </Col>
             </Row>
             {questions.map((q, qIndex) => (
-                <div key={qIndex} className='question-section'>
+                <div key={qIndex + q.question} className='question-section'>
                     <Form.Group className='mb-3'>
                         <Form.Label>Question {qIndex + 1}</Form.Label>
                         <Form.Control
@@ -140,7 +140,7 @@ const QuestionsEditor = (props: QuestionsEditorProps) => {
                         )}
                     </Form.Group>
                     {q.options.map((option, optionIndex) => (
-                        <Form.Group key={optionIndex} className='mb-2'>
+                        <Form.Group key={optionIndex + option} className='mb-2'>
                             <Form.Check
                                 type='radio'
                                 name={`answer${qIndex}`}

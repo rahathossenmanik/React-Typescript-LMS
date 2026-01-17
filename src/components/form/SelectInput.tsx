@@ -11,10 +11,10 @@ const SelectInput = (props: SelectInputProps) => {
     const [errorMessage, setErrorMessage] = useState<string>('');
 
     useEffect(() => {
-        if (value !== initialValue) {
-            setIsDirty(true);
-        } else {
+        if (value === initialValue) {
             setIsDirty(false);
+        } else {
+            setIsDirty(true);
         }
     }, [value, initialValue]);
 
@@ -22,47 +22,41 @@ const SelectInput = (props: SelectInputProps) => {
         const value = e.target.value;
         const name = e.target.name;
 
-        const {isValid = true, errorMessage = ''} = (validation && validation(value)) || {};
+        const {isValid = true, errorMessage = ''} = validation?.(value) || {};
         const isInvalid = !isValid;
         setIsInvalid(isInvalid);
         setErrorMessage(errorMessage);
 
         setValue(value);
-        onChange && onChange(name, {value, isInvalid});
+        onChange?.(name, {value, isInvalid});
     };
     return (
-        <>
-            <Form.Group className='mb-3'>
-                <Form.Label>
-                    {label}
-                    {isRequired && <span className='text-danger ms-1'>*</span>}
-                </Form.Label>
-                <InputGroup hasValidation>
-                    <Form.Select
-                        defaultValue={initialValue}
-                        isInvalid={isDirty && isInvalid}
-                        onChange={onSelectionChange}
-                        required={isRequired}
-                        {...rest}
-                    >
-                        <option value='' disabled>
-                            Please select...
+        <Form.Group className='mb-3'>
+            <Form.Label>
+                {label}
+                {isRequired && <span className='text-danger ms-1'>*</span>}
+            </Form.Label>
+            <InputGroup hasValidation>
+                <Form.Select
+                    defaultValue={initialValue}
+                    isInvalid={isDirty && isInvalid}
+                    onChange={onSelectionChange}
+                    required={isRequired}
+                    {...rest}
+                >
+                    <option value='' disabled>
+                        Please select...
+                    </option>
+                    {options?.map(option => (
+                        <option key={option?.value} value={option?.value}>
+                            {option?.label}
                         </option>
-                        {options?.map(option => (
-                            <option key={option?.value} value={option?.value}>
-                                {option?.label}
-                            </option>
-                        ))}
-                    </Form.Select>
-                    {isDirty && isInvalid && (
-                        <Form.Control.Feedback type='invalid'>{errorMessage}</Form.Control.Feedback>
-                    )}
-                    {isRequired && (
-                        <Form.Control.Feedback type='invalid'>{`${label} is required!`}</Form.Control.Feedback>
-                    )}
-                </InputGroup>
-            </Form.Group>
-        </>
+                    ))}
+                </Form.Select>
+                {isDirty && isInvalid && <Form.Control.Feedback type='invalid'>{errorMessage}</Form.Control.Feedback>}
+                {isRequired && <Form.Control.Feedback type='invalid'>{`${label} is required!`}</Form.Control.Feedback>}
+            </InputGroup>
+        </Form.Group>
     );
 };
 
@@ -79,5 +73,5 @@ export interface SelectInputProps {
         errorMessage?: string;
     };
     isRequired?: boolean;
-    size?: 'sm' | 'lg' | undefined;
+    size?: 'sm' | 'lg';
 }

@@ -15,20 +15,18 @@ const PasswordInput = (props: PasswordInputProps) => {
         type === 'password' ? setType('text') : setType('password');
     };
     return (
-        <>
-            <Input
-                label={label}
-                type={type}
-                placeholder={placeholder}
-                validation={validatePassword}
-                end={
-                    <InputGroup.Text className='rounded-end cursor-pointer' onClick={toggleType}>
-                        <FaEye />
-                    </InputGroup.Text>
-                }
-                {...rest}
-            />
-        </>
+        <Input
+            label={label}
+            type={type}
+            placeholder={placeholder}
+            validation={validatePassword}
+            end={
+                <InputGroup.Text className='rounded-end cursor-pointer' onClick={toggleType}>
+                    <FaEye />
+                </InputGroup.Text>
+            }
+            {...rest}
+        />
     );
 };
 

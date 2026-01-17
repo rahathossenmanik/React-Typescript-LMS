@@ -12,14 +12,12 @@ const SearchInput = (props: SearchInputProps) => {
         debouncedChange(value);
     };
     return (
-        <>
-            <Form.Group className='mb-3'>
-                {label && <Form.Label>{label}</Form.Label>}
-                <InputGroup>
-                    <Form.Control type={type} size={size || undefined} onChange={onInputChange} {...rest} />
-                </InputGroup>
-            </Form.Group>
-        </>
+        <Form.Group className='mb-3'>
+            {label && <Form.Label>{label}</Form.Label>}
+            <InputGroup>
+                <Form.Control type={type} size={size || undefined} onChange={onInputChange} {...rest} />
+            </InputGroup>
+        </Form.Group>
     );
 };
 
@@ -30,5 +28,5 @@ export interface SearchInputProps {
     onChange: (value: string) => void;
     label?: string;
     type?: string;
-    size?: 'sm' | 'lg' | undefined;
+    size?: 'sm' | 'lg';
 }

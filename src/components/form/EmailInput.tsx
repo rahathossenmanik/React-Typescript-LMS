@@ -8,11 +8,7 @@ const placeholder = 'name@example.com';
 
 const EmailInput = (props: EmailInputProps) => {
     const {...rest} = props;
-    return (
-        <>
-            <Input label={label} type={type} placeholder={placeholder} validation={validateEmail} {...rest} />
-        </>
-    );
+    return <Input label={label} type={type} placeholder={placeholder} validation={validateEmail} {...rest} />;
 };
 
 export default EmailInput;
