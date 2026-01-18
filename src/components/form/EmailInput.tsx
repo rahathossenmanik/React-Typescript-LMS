@@ -1,6 +1,6 @@
 import Input from './Input';
 import {validateEmail} from '../../helpers/validations';
-import {FormType} from '../../hooks/useForm';
+import {Field} from '../../hooks/useForm';
 
 const label = 'Email address';
 const type = 'email';
@@ -15,6 +15,6 @@ export default EmailInput;
 
 export interface EmailInputProps {
     name: string;
-    form: FormType;
-    isRequired?: boolean;
+    initialValue?: string;
+    onChange: (name: string, field: Field) => void;
 }

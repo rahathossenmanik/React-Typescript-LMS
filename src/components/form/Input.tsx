@@ -1,14 +1,14 @@
 import classNames from 'classnames';
-import {useEffect, useRef} from 'react';
+import {useEffect, useState} from 'react';
 import {Form, InputGroup} from 'react-bootstrap';
-import {FormType} from '../../hooks/useForm';
+import {Field} from '../../hooks/useForm';
 
 const Input = (props: InputProps) => {
     const {
-        form: {values, errors, isValidated, dirtyFields, touchedFields, setFieldError, handleChange, handleBlur} = {},
-        name,
         label,
+        onChange,
         type = 'text',
+        initialValue = '',
         validation,
         isRequired = false,
         size,
@@ -17,39 +17,34 @@ const Input = (props: InputProps) => {
         ...rest
     } = props;
 
-    const inputRef = useRef<HTMLInputElement | null>(null);
-    const isDirty = dirtyFields?.[name] || false;
-    const isTouched = touchedFields?.[name] || false;
-    const isInvalid = !!((isDirty || isTouched || isValidated) && errors?.[name]);
+    const [value, setValue] = useState<string | number>(initialValue);
+    const [isDirty, setIsDirty] = useState<boolean>(false);
+    const [isInvalid, setIsInvalid] = useState<boolean>(false);
+    const [errorMessage, setErrorMessage] = useState<string>('');
 
-    // If default required error occurs set custom message
     useEffect(() => {
-        if (inputRef.current?.validity.valueMissing) {
-            setFieldError?.(name, `${label} is required!`);
+        if (value === initialValue) {
+            setIsDirty(false);
         } else {
-            const {errorMessage = ''} = validation?.(values?.[name]) || {};
-            handleBlur?.(name, errorMessage);
+            setIsDirty(true);
         }
-    }, [inputRef]);
-
-    // If custom error occurs set custom validity
-    useEffect(() => {
-        if (isInvalid) inputRef.current?.setCustomValidity(errors?.[name]);
-        else inputRef.current?.setCustomValidity('');
-    }, [isInvalid]);
+    }, [value, initialValue]);
 
     const onInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value;
-        const {errorMessage = ''} = validation?.(value) || {};
-        handleChange?.(name, value, errorMessage);
-    };
+        const name = e.target.name;
 
-    const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const value = e.target.value;
-        const {errorMessage = ''} = validation?.(value) || {};
-        handleBlur?.(name, errorMessage);
-    };
+        const {isValid = true, errorMessage = ''} = validation?.(value) || {};
+        // if (!isValid) e.target.setCustomValidity(errorMessage);
+        // else if (e.target.validationMessage) setErrorMessage(e.target.validationMessage);
+        // else e.target.setCustomValidity('');
+        const isInvalid = !isValid;
+        setIsInvalid(isInvalid);
+        setErrorMessage(errorMessage);
 
+        setValue(value);
+        onChange?.(name, {value, isInvalid});
+    };
     return (
         <Form.Group className='mb-3'>
             <Form.Label>
@@ -64,18 +59,21 @@ const Input = (props: InputProps) => {
                         start && !end && 'rounded-end',
                         !start && end && 'rounded-start'
                     )}
-                    ref={inputRef}
                     type={type}
                     size={size || undefined}
-                    value={values?.[name]}
+                    value={value}
                     onChange={onInputChange}
-                    onBlur={onBlur}
                     isInvalid={isDirty && isInvalid}
                     required={isRequired}
                     {...rest}
                 />
                 {end ?? null}
-                {isInvalid && <Form.Control.Feedback type='invalid'>{errors?.[name]}</Form.Control.Feedback>}
+                {isDirty && isInvalid && <Form.Control.Feedback type='invalid'>{errorMessage}</Form.Control.Feedback>}
+                {!value && isRequired && (
+                    <Form.Control.Feedback type='invalid'>
+                        {(errorMessage !== 'Please fill out this field.' && errorMessage) || `${label} is required!`}
+                    </Form.Control.Feedback>
+                )}
             </InputGroup>
         </Form.Group>
     );
@@ -86,8 +84,9 @@ export default Input;
 export interface InputProps {
     name: string;
     label: string;
-    form: FormType;
+    onChange: (name: string, field: Field) => void;
     type?: string;
+    initialValue?: string | number;
     validation?: (value: string) => {
         isValid: boolean;
         errorMessage?: string;

@@ -1,14 +1,20 @@
-import {configureStore} from '@reduxjs/toolkit';
-import authReducer from './slices/authSlice';
-import layoutReducer from './slices/layoutSlice';
-import courseReducer from './slices/courseSlice';
-import errorReducer from './slices/errorSlice';
+import { configureStore, EnhancedStore } from '@reduxjs/toolkit';
+import authReducer, { AuthState } from './slices/authSlice';
+import layoutReducer, { LayoutState } from './slices/layoutSlice';
+import courseReducer, { CourseState } from './slices/courseSlice';
+import errorReducer, { ErrorState } from './slices/errorSlice';
 
-export const store = configureStore({
-    reducer: {auth: authReducer, layout: layoutReducer, course: courseReducer, error: errorReducer}
+export const store: Store = configureStore({
+    reducer: { auth: authReducer, layout: layoutReducer, course: courseReducer, error: errorReducer }
 });
 
-// Infer the `RootState` and `AppDispatch` types from the store itself
-export type RootState = ReturnType<typeof store.getState>;
-// Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
-export type AppDispatch = typeof store.dispatch;
+export type AppStore = typeof store;
+export type RootState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];
+
+export type Store = EnhancedStore<{
+    auth: AuthState;
+    layout: LayoutState;
+    course: CourseState;
+    error: ErrorState;
+}>

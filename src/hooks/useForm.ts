@@ -1,85 +1,47 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 
-const useForm = <T>(initialValues: T, onSubmit: (values: T) => void) => {
-    const [values, setValues] = useState<T>(initialValues);
-    const [errors, setErrors] = useState<FieldError>({});
-    const [isValidated, setIsValidated] = useState<boolean>(false);
-    const [dirtyFields, setDirtyFields] = useState<Record<string, boolean>>({});
-    const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({});
+const useForm = (initialValues: Values) => {
+    const initialFields = Object.keys(initialValues).reduce((acc, key) => {
+        acc[key] = {value: initialValues[key], isInvalid: false};
+        return acc;
+    }, {} as Fields);
+    const [fields, setFields] = useState<Fields>(initialFields);
+    const [isValid, setIsValid] = useState<boolean>(false);
 
-    const setFieldValue = (name: string, value: string, error?: string) => {
-        setValues(prev => ({...prev, [name]: value}));
+    useEffect(() => {
+        const checkValidity = () => {
+            const values: Values = {};
+            let allValid = true;
+            for (const key in fields) {
+                values[key] = fields[key].value;
+                if (fields[key].isInvalid) {
+                    allValid = false;
+                }
+            }
+            setIsValid(allValid);
+        };
 
-        if (error) setErrors(prev => ({...prev, [name]: error}));
-        else setErrors(({[name]: _, ...rest}) => ({...rest}));
+        checkValidity();
+    }, [fields]);
 
-        if (!dirtyFields[name]) {
-            setDirtyFields(prev => ({...prev, [name]: true}));
-        }
+    const handleChange = (name: string, field: Field) => {
+        setFields(prevFields => ({
+            ...prevFields,
+            [name]: field
+        }));
     };
 
-    const handleChange = setFieldValue;
+    const values = Object.keys(fields).reduce<Values>((acc, key) => {
+        acc[key] = fields[key].value;
+        return acc;
+    }, {});
 
-    const handleBlur = (name: string, error?: string) => {
-        if (error) setErrors(prev => ({...prev, [name]: error}));
-        else setErrors(({[name]: _, ...rest}) => ({...rest}));
+    const isInvalid = Object.keys(fields).reduce<{[key: string]: boolean}>((acc, key) => {
+        acc[key] = fields[key].isInvalid;
+        return acc;
+    }, {});
 
-        setTouchedFields(prev => ({...prev, [name]: true}));
-    };
-
-    const setFieldError = (name: string, error?: string) => {
-        if (error) setErrors(prev => ({...prev, [name]: error}));
-        else setErrors(({[name]: _, ...rest}) => ({...rest}));
-    };
-
-    const resetFieldError = (name: string) => {
-        setErrors(({[name]: _, ...rest}) => ({...rest}));
-    };
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        const form = event.currentTarget;
-        event.preventDefault();
-        event.stopPropagation();
-        const isValid = form.checkValidity() === true;
-        setIsValidated(true);
-        if (isValid) {
-            onSubmit(values);
-        }
-    };
-
-    const isValid = Object.entries(errors)?.length === 0;
-    const isInvalid = !isValid;
-
-    return {
-        values,
-        errors,
-        isInvalid,
-        isValid,
-        isValidated,
-        dirtyFields,
-        touchedFields,
-        setFieldValue,
-        handleChange,
-        handleBlur,
-        setFieldError,
-        resetFieldError,
-        handleSubmit,
-        form: {
-            values,
-            errors,
-            isInvalid,
-            isValid,
-            isValidated,
-            dirtyFields,
-            touchedFields,
-            setFieldValue,
-            handleChange,
-            handleBlur,
-            setFieldError,
-            resetFieldError,
-            handleSubmit
-        }
-    };
+    return {fields, values, isInvalid, isValid, handleChange};
 };
 
 export default useForm;
@@ -95,24 +57,4 @@ export interface Fields {
 
 export interface Values {
     [key: string]: string | number | any;
-}
-
-export interface FieldError {
-    [key: string]: string | number | any;
-}
-
-export interface FormType {
-    values: Values;
-    errors: FieldError;
-    isInvalid: boolean;
-    isValid: boolean;
-    isValidated: boolean;
-    dirtyFields: Record<string, boolean>;
-    touchedFields: Record<string, boolean>;
-    setFieldValue: (name: string, value: string, error?: string) => void;
-    handleChange: (name: string, value: string, error?: string) => void;
-    handleBlur: (name: string, error?: string) => void;
-    setFieldError: (name: string, error?: string) => void;
-    resetFieldError: (name: string) => void;
-    handleSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
 }

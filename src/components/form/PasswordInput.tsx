@@ -3,7 +3,7 @@ import {validatePassword} from '../../helpers/validations';
 import {useState} from 'react';
 import {FaEye} from 'react-icons/fa';
 import {InputGroup} from 'react-bootstrap';
-import {FormType} from '../../hooks/useForm';
+import {Field} from '../../hooks/useForm';
 
 const placeholder = '********';
 
@@ -34,7 +34,7 @@ export default PasswordInput;
 
 export interface PasswordInputProps {
     name: string;
-    form: FormType;
+    onChange: (name: string, field: Field) => void;
+    initialValue?: string;
     label?: string;
-    isRequired?: boolean;
 }

@@ -22,6 +22,7 @@ const initialValues = {
 };
 
 const Registration = () => {
+    const {values, isValid, handleChange} = useForm(initialValues);
     const dispatch = useDispatch();
     const {post, isLoading} = useAPI();
     const {showToaster} = useToaster();
@@ -38,10 +39,10 @@ const Registration = () => {
             );
     }, [error]);
 
-    const onSubmit = async <T = typeof initialValues,>(values: T) => {
+    const onSubmit = async () => {
         if (isValid) {
             try {
-                const res = await post<ILoginResponse, T>(AUTH_API.signup(), values);
+                const res = await post<ILoginResponse>(AUTH_API.signup(), values);
                 const {accessToken} = res;
                 const decoded = preLogin(accessToken);
                 if (decoded) {
@@ -54,7 +55,6 @@ const Registration = () => {
             }
         }
     };
-    const {values, isValid, isValidated, handleSubmit, form} = useForm(initialValues, onSubmit);
 
     return (
         <Row className='registration-page-header-footer justify-content-center align-items-center w-100'>
@@ -62,23 +62,27 @@ const Registration = () => {
                 <Card className='p-4 border-0 shadow-lg'>
                     <Card.Img variant='top' src={horizontalLogo} />
                     <Card.Body>
-                        <Form noValidate validated={isValidated} onSubmit={handleSubmit}>
+                        <Form>
                             <Row className='mt-3'>
-                                <EmailInput name='email' form={form} isRequired />
+                                <EmailInput name='email' initialValue={initialValues.email} onChange={handleChange} />
                             </Row>
                             <Row className='mt-3'>
-                                <PasswordInput name='password' form={form} isRequired />
+                                <PasswordInput
+                                    name='password'
+                                    initialValue={initialValues.password}
+                                    onChange={handleChange}
+                                />
                             </Row>
                             <Row className='mt-3'>
                                 <ConfirmPasswordInput
                                     name='confirmPassword'
-                                    password={values.password}
-                                    form={form}
-                                    isRequired
+                                    initialValue={initialValues.confirmPassword}
+                                    password={values.password as string}
+                                    onChange={handleChange}
                                 />
                             </Row>
                             <Row className='mt-4 px-2'>
-                                <Button type='submit' disabled={isLoading}>
+                                <Button onClick={onSubmit} disabled={isLoading}>
                                     Register
                                 </Button>
                             </Row>

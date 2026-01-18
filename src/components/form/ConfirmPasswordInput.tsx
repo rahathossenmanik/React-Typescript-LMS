@@ -2,7 +2,7 @@ import Input from './Input';
 import {useState} from 'react';
 import {FaEye} from 'react-icons/fa';
 import {InputGroup} from 'react-bootstrap';
-import {FormType} from '../../hooks/useForm';
+import {Field} from '../../hooks/useForm';
 
 const placeholder = '********';
 
@@ -38,8 +38,8 @@ export default ConfirmPasswordInput;
 
 export interface ConfirmPasswordInputProps {
     name: string;
+    initialValue?: string;
     password: string;
-    form: FormType;
+    onChange: (name: string, field: Field) => void;
     label?: string;
-    isRequired?: boolean;
 }
